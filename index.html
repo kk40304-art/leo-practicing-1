@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bienvenue Léo - Jeu chinois</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:Arial,'Noto Sans TC',sans-serif;min-height:100vh;color:#172033;overflow-x:hidden;background:linear-gradient(180deg,#83c9ff 0%,#f8d49b 45%,#f6b17a 100%)}
+  body:before{content:"";position:fixed;inset:0;background:
+    radial-gradient(circle at 15% 15%,rgba(255,255,255,.75) 0 7%,transparent 8%),
+    linear-gradient(115deg,transparent 0 63%,rgba(66,43,35,.55) 64% 66%,transparent 67%),
+    linear-gradient(65deg,transparent 0 55%,rgba(66,43,35,.45) 56% 58%,transparent 59%);
+    pointer-events:none;z-index:-2}
+  .paris{position:fixed;left:0;right:0;bottom:0;height:260px;z-index:-1;opacity:.95;background:
+    linear-gradient(to top,#374151 0 26%,transparent 27%),
+    linear-gradient(70deg,transparent 0 44%,#4b5563 45% 47%,transparent 48%),
+    linear-gradient(110deg,transparent 0 52%,#4b5563 53% 55%,transparent 56%)}
+  .tower{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:210px;height:260px;clip-path:polygon(48% 0,52% 0,60% 45%,72% 100%,57% 100%,52% 62%,48% 62%,43% 100%,28% 100%,40% 45%);background:#2f3745}
+  .river{position:absolute;bottom:0;left:0;right:0;height:48px;background:rgba(52,126,180,.55)}
+  .screen{max-width:1050px;margin:0 auto;padding:24px;min-height:100vh;display:none;align-items:center;justify-content:center}.screen.active{display:flex}.card{width:100%;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-radius:28px;padding:28px;box-shadow:0 18px 50px rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.8)}
+  h1{font-size:clamp(38px,7vw,78px);text-align:center;margin:0 0 12px}.subtitle{text-align:center;font-size:22px;margin:0 0 28px}.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.btn{border:0;border-radius:18px;padding:18px 20px;font-size:20px;font-weight:800;cursor:pointer;background:#2563eb;color:white;box-shadow:0 7px 0 #1e40af;transition:.1s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(5px);box-shadow:0 2px 0 #1e40af}.btn.secondary{background:#7c3aed;box-shadow:0 7px 0 #4c1d95}.btn.green{background:#16a34a;box-shadow:0 7px 0 #166534}.btn.orange{background:#f97316;box-shadow:0 7px 0 #9a3412}.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px;font-weight:800;flex-wrap:wrap}.pill{background:#eef2ff;border-radius:999px;padding:10px 16px}.question{text-align:center;margin:20px 0}.han{font-size:clamp(48px,9vw,92px);font-weight:900;line-height:1}.pin{font-size:clamp(20px,4vw,34px);color:#374151;margin-top:6px}.options{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:14px;margin-top:24px}.opt{border:4px solid transparent;border-radius:18px;padding:18px;font-size:22px;font-weight:800;background:white;cursor:pointer;min-height:78px;box-shadow:0 6px 18px rgba(0,0,0,.12)}.correct{border-color:#22c55e!important;background:#dcfce7!important}.wrong{border-color:#ef4444!important;background:#fee2e2!important}.feedback{text-align:center;font-size:24px;font-weight:900;min-height:34px;margin-top:18px}.zh{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;margin:2px 5px;vertical-align:middle}.zh .c{font-size:1.05em;font-weight:900}.zh .p{font-size:.58em;color:#475569;font-weight:600}.grammar-layout{display:grid;gap:18px}.prompt{font-size:24px;text-align:center;background:#fff7ed;border-radius:18px;padding:16px;font-weight:800}.answer{min-height:96px;border:4px dashed #94a3b8;border-radius:18px;background:#f8fafc;padding:12px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.tile{border:2px solid #cbd5e1;background:white;border-radius:14px;padding:10px 13px;cursor:grab;box-shadow:0 5px 12px rgba(0,0,0,.12);font-size:22px}.tile.used{opacity:.25;pointer-events:none}.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}.small{font-size:16px}.result{text-align:center}.score{font-size:72px;font-weight:900;color:#16a34a}.hidden{display:none!important}@media(max-width:650px){.options{grid-template-columns:1fr}.card{padding:18px}.tile{font-size:18px}.prompt{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="paris"><div class="tower"></div><div class="river"></div></div>
+<section id="cover" class="screen active"><div class="card"><h1>歡迎光臨 Léo</h1><p class="subtitle">Jeu de vocabulaire et grammaire chinoise</p><div class="menu"><button class="btn green" onclick="startGame('all')">全部練習<br><span class="small">Tout pratiquer</span></button><button class="btn" onclick="startGame('vocab')">只練單字<br><span class="small">Vocabulaire seulement</span></button><button class="btn secondary" onclick="startGame('grammar')">只練文法<br><span class="small">Grammaire seulement</span></button></div></div></section>
+<section id="game" class="screen"><div class="card"><div class="topbar"><div class="pill" id="modeLabel"></div><div class="pill" id="progress"></div><div class="pill" id="scoreNow"></div></div><div id="vocabBox"><div class="question"><div class="han" id="qHan"></div><div class="pin" id="qPin"></div></div><div class="options" id="options"></div></div><div id="grammarBox" class="hidden"><div class="grammar-layout"><div class="prompt" id="gPrompt"></div><div class="answer" id="answer" ondragover="event.preventDefault()" ondrop="dropTile(event)"></div><div class="bank" id="bank"></div><div class="controls"><button class="btn green" onclick="checkGrammar()">Vérifier</button><button class="btn orange" onclick="clearAnswer()">Réinitialiser</button></div></div></div><div class="feedback" id="feedback"></div><div class="controls"><button id="nextBtn" class="btn hidden" onclick="nextQuestion()">Question suivante</button><button class="btn secondary" onclick="goHome()">Accueil</button></div></div></section>
+<section id="result" class="screen"><div class="card result"><h1>Résultat</h1><div class="score" id="finalScore"></div><p class="subtitle" id="finalText"></p><button class="btn green" onclick="goHome()">Retour à l'accueil</button></div></section>
+<script>
+const vocab=[
+{h:'睡覺',p:'shuìjiào',fr:'dormir'},{h:'餓',p:'è',fr:'avoir faim'},{h:'餐廳',p:'cāntīng',fr:'restaurant'},{h:'吃',p:'chī',fr:'manger'},{h:'會',p:'huì',fr:'pouvoir / savoir'},{h:'課',p:'kè',fr:'cours'},{h:'去',p:'qù',fr:'aller'},{h:'哪',p:'nǎ',fr:'où / quel'},{h:'昨天',p:'zuótiān',fr:'hier'},{h:'今天',p:'jīntiān',fr:"aujourd'hui"},{h:'明天',p:'míngtiān',fr:'demain'},{h:'在',p:'zài',fr:'être à / dans'},{h:'要',p:'yào',fr:'vouloir'},{h:'家',p:'jiā',fr:'maison'},{h:'學校',p:'xuéxiào',fr:'école'},{h:'吃飯',p:'chīfàn',fr:'manger un repas'},{h:'上課',p:'shàngkè',fr:'suivre un cours'},{h:'羊',p:'yáng',fr:'mouton'},{h:'貓頭鷹',p:'māotóuyīng',fr:'hibou'},{h:'牛',p:'niú',fr:'vache / bœuf'},{h:'馬',p:'mǎ',fr:'cheval'},{h:'雞',p:'jī',fr:'poulet'},{h:'打球',p:'dǎqiú',fr:'jouer au ballon'},{h:'洗澡',p:'xǐzǎo',fr:'prendre une douche'},{h:'廁所',p:'cèsuǒ',fr:'toilettes'},{h:'跳舞',p:'tiàowǔ',fr:'danser'},{h:'球場',p:'qiúchǎng',fr:'terrain de sport'},{h:'學生',p:'xuéshēng',fr:'étudiant'},{h:'中文',p:'Zhōngwén',fr:'chinois'},{h:'爸爸',p:'bàba',fr:'père'},{h:'媽媽',p:'māma',fr:'mère'},{h:'朋友',p:'péngyǒu',fr:'ami'},{h:'一起',p:'yīqǐ',fr:'ensemble'},{h:'人',p:'rén',fr:'personne'},{h:'跟',p:'gēn',fr:'avec'},{h:'名字',p:'míngzi',fr:'nom'},{h:'哪裡',p:'nǎlǐ',fr:'où'},{h:'這裡',p:'zhèlǐ',fr:'ici'},{h:'那裡',p:'nàlǐ',fr:'là-bas'}];
+const grammar=[
+{fr:"Je dors à la maison aujourd'hui.",a:[['我','wǒ'],['今天','jīntiān'],['在','zài'],['家','jiā'],['睡覺','shuìjiào']]},
+{fr:"Elle mange au restaurant.",a:[['她','tā'],['在','zài'],['餐廳','cāntīng'],['吃飯','chīfàn']]},
+{fr:"Nous avons cours à l'école.",a:[['我們','wǒmen'],['在','zài'],['學校','xuéxiào'],['上課','shàngkè']]},
+{fr:"Xiaomei joue au ballon sur le terrain.",a:[['小美','Xiǎoměi'],['在','zài'],['球場','qiúchǎng'],['打球','dǎqiú']]},
+{fr:"Il prend une douche aux toilettes.",a:[['他','tā'],['在','zài'],['廁所','cèsuǒ'],['洗澡','xǐzǎo']]},
+{fr:"Tu danses au restaurant.",a:[['你','nǐ'],['在','zài'],['餐廳','cāntīng'],['跳舞','tiàowǔ']]},
+{fr:"Dazhong dort à la maison.",a:[['大中','Dàzhōng'],['在','zài'],['家','jiā'],['睡覺','shuìjiào']]},
+{fr:"Je mange à l'école demain.",a:[['我','wǒ'],['明天','míngtiān'],['在','zài'],['學校','xuéxiào'],['吃飯','chīfàn']]},
+{fr:"Elle étudie le chinois à la maison.",a:[['她','tā'],['在','zài'],['家','jiā'],['學','xué'],['中文','Zhōngwén']]},
+{fr:"Nous mangeons au restaurant aujourd'hui.",a:[['我們','wǒmen'],['今天','jīntiān'],['在','zài'],['餐廳','cāntīng'],['吃飯','chīfàn']]},
+{fr:"Le mouton dort à la maison.",a:[['羊','yáng'],['在','zài'],['家','jiā'],['睡覺','shuìjiào']]},
+{fr:"Le hibou est à l'école.",a:[['貓頭鷹','māotóuyīng'],['在','zài'],['學校','xuéxiào']]},
+{fr:"Papa mange à la maison.",a:[['爸爸','bàba'],['在','zài'],['家','jiā'],['吃飯','chīfàn']]},
+{fr:"Maman danse à l'école.",a:[['媽媽','māma'],['在','zài'],['學校','xuéxiào'],['跳舞','tiàowǔ']]},
+{fr:"Mon ami joue au ballon sur le terrain.",a:[['朋友','péngyǒu'],['在','zài'],['球場','qiúchǎng'],['打球','dǎqiú']]},
+{fr:"L'étudiant a cours à l'école.",a:[['學生','xuéshēng'],['在','zài'],['學校','xuéxiào'],['上課','shàngkè']]},
+{fr:"Le cheval dort sur le terrain.",a:[['馬','mǎ'],['在','zài'],['球場','qiúchǎng'],['睡覺','shuìjiào']]},
+{fr:"Le poulet mange au restaurant.",a:[['雞','jī'],['在','zài'],['餐廳','cāntīng'],['吃飯','chīfàn']]},
+{fr:"Tu prends une douche à la maison.",a:[['你','nǐ'],['在','zài'],['家','jiā'],['洗澡','xǐzǎo']]},
+{fr:"Nous dansons sur le terrain demain.",a:[['我們','wǒmen'],['明天','míngtiān'],['在','zài'],['球場','qiúchǎng'],['跳舞','tiàowǔ']]}
+];
+let mode='',questions=[],idx=0,correct=0,locked=false,answer=[];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function zh(pair){return `<span class="zh"><span class="c">${pair[0]}</span><span class="p">${pair[1]}</span></span>`}
+function startGame(m){mode=m;idx=0;correct=0;locked=false;let v=shuffle(vocab).map(x=>({type:'v',...x}));let g=shuffle(grammar).map(x=>({type:'g',...x}));questions=m==='vocab'?v:m==='grammar'?g:v.concat(g);questions=shuffle(questions);show('game');render()}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function render(){locked=false;document.getElementById('feedback').textContent='';document.getElementById('nextBtn').classList.add('hidden');document.getElementById('progress').textContent=`${idx+1} / ${questions.length}`;document.getElementById('scoreNow').textContent=`Score: ${Math.round(correct/questions.length*100)} / 100`;document.getElementById('modeLabel').textContent=mode==='all'?'Tout pratiquer':mode==='vocab'?'Vocabulaire':'Grammaire';let q=questions[idx]; if(q.type==='v')renderVocab(q);else renderGrammar(q)}
+function renderVocab(q){document.getElementById('vocabBox').classList.remove('hidden');document.getElementById('grammarBox').classList.add('hidden');qHan.textContent=q.h;qPin.textContent=q.p;let wrong=shuffle(vocab.filter(x=>x.fr!==q.fr)).slice(0,3).map(x=>x.fr);let opts=shuffle([q.fr,...wrong]);options.innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>chooseVocab(b,o,q.fr);options.appendChild(b)})}
+function chooseVocab(btn,val,ans){if(locked)return;locked=true;document.querySelectorAll('.opt').forEach(b=>{if(b.textContent===ans)b.classList.add('correct')});if(val===ans){btn.classList.add('correct');correct++;feedback.textContent='Correct !'}else{btn.classList.add('wrong');feedback.textContent=`Incorrect. Bonne réponse : ${ans}`;}nextBtn.classList.remove('hidden');scoreNow.textContent=`Score: ${Math.round(correct/questions.length*100)} / 100`}
+function renderGrammar(q){document.getElementById('vocabBox').classList.add('hidden');document.getElementById('grammarBox').classList.remove('hidden');gPrompt.textContent=q.fr;answer=[];document.getElementById('answer').innerHTML='';let extras=[['我','wǒ'],['你','nǐ'],['他','tā'],['今天','jīntiān'],['明天','míngtiān'],['要','yào'],['去','qù'],['餐廳','cāntīng'],['學校','xuéxiào'],['家','jiā'],['睡覺','shuìjiào']];let bankItems=shuffle([...q.a,...shuffle(extras).slice(0,5)]);bank.innerHTML='';bankItems.forEach((pair,i)=>{let d=document.createElement('div');d.className='tile';d.draggable=true;d.dataset.h=pair[0];d.dataset.p=pair[1];d.dataset.id='t'+i;d.innerHTML=zh(pair);d.ondragstart=e=>e.dataTransfer.setData('text/plain',d.dataset.id);d.onclick=()=>addTile(d);bank.appendChild(d)})}
+function addTile(tile){if(locked||tile.classList.contains('used'))return;tile.classList.add('used');answer.push([tile.dataset.h,tile.dataset.p,tile.dataset.id]);drawAnswer()}
+function dropTile(e){let id=e.dataTransfer.getData('text/plain');let tile=document.querySelector(`[data-id="${id}"]`);if(tile)addTile(tile)}
+function drawAnswer(){let box=document.getElementById('answer');box.innerHTML='';answer.forEach((pair,i)=>{let d=document.createElement('div');d.className='tile';d.innerHTML=zh(pair);d.onclick=()=>{if(locked)return;document.querySelector(`[data-id="${pair[2]}"]`)?.classList.remove('used');answer.splice(i,1);drawAnswer()};box.appendChild(d)})}
+function clearAnswer(){if(locked)return;answer=[];document.querySelectorAll('.tile.used').forEach(t=>t.classList.remove('used'));drawAnswer()}
+function checkGrammar(){if(locked)return;locked=true;let q=questions[idx];let user=answer.map(x=>x[0]).join('');let ans=q.a.map(x=>x[0]).join('');let box=document.getElementById('answer');if(user===ans){box.classList.add('correct');correct++;feedback.textContent='Correct !'}else{box.classList.add('wrong');feedback.innerHTML='Incorrect. Bonne réponse : '+q.a.map(zh).join('');setTimeout(()=>{box.classList.remove('wrong');box.classList.add('correct');box.innerHTML=q.a.map(zh).join('')},900)}nextBtn.classList.remove('hidden');scoreNow.textContent=`Score: ${Math.round(correct/questions.length*100)} / 100`}
+function nextQuestion(){document.getElementById('answer').className='answer';idx++;if(idx>=questions.length){let s=Math.round(correct/questions.length*100);finalScore.textContent=s+' / 100';finalText.textContent=s>=90?'Excellent travail !':s>=70?'Très bien, continue !':'Encore un peu de pratique !';show('result')}else render()}
+function goHome(){show('cover')}
+</script>
+</body>
+</html>
